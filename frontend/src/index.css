@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-feature-settings: 'cv11','ss01','tnum'; }
+  body { @apply bg-paper-50 text-ink-900 min-h-screen font-sans antialiased; }
+  *,*::before,*::after { box-sizing: border-box; }
+}
+
+@layer components {
+  .num-tabular { font-variant-numeric: tabular-nums; }
+  .ai-stripe { position: relative; }
+  .ai-stripe::before {
+    content:''; position:absolute; inset:0 auto 0 0; width:3px;
+    background-image: linear-gradient(180deg,#7C3AED 0%,#5E5BFF 50%,#06B6D4 100%);
+    border-radius: 2px 0 0 2px;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width:6px; height:6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-paper-200 rounded-full; }
+}
